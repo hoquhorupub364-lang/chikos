@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Verifica accesso</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    height:100%;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#121212;
+    overflow:hidden;
+}
+
+.stage{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+}
+
+.stage::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("chicken-road.webp") center/cover no-repeat;
+    transform:scale(1.08);
+    filter:brightness(.42);
+}
+
+.stage::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at top,#ffd16633,transparent 38%),
+        linear-gradient(180deg,rgba(18,18,18,.15),rgba(18,18,18,.88));
+}
+
+.notice{
+    position:relative;
+    z-index:2;
+    width:min(400px,94vw);
+    background:#ffffff;
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.45);
+    cursor:pointer;
+}
+
+.notice-top{
+    padding:24px;
+    background:#1f2937;
+    display:flex;
+    justify-content:center;
+}
+
+.notice-icon{
+    width:78px;
+    height:78px;
+    border-radius:50%;
+    background:#f59e0b;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:700;
+}
+
+.notice-body{
+    padding:30px 26px;
+    text-align:center;
+}
+
+.notice-title{
+    color:#111827;
+    font-size:28px;
+    margin-bottom:14px;
+    font-weight:700;
+}
+
+.notice-text{
+    color:#5b6472;
+    font-size:15px;
+    line-height:1.7;
+    margin-bottom:24px;
+}
+
+.notice-action{
+    width:100%;
+    border:none;
+    border-radius:14px;
+    padding:16px;
+    background:#f59e0b;
+    color:#fff;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.notice-action:hover{
+    background:#e78d08;
+}
+
+.notice-info{
+    margin-top:18px;
+    color:#8c95a5;
+    font-size:12px;
+}
+
+.hidden-panel{
+    display:none;
+}
+
+body.done .notice{
+    display:none;
+}
+
+body.done .hidden-panel{
+    display:block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stage">
+
+<section class="notice" id="checkPanel" tabindex="0">
+
+<div class="notice-top">
+<div class="notice-icon">18+</div>
+</div>
+
+<div class="notice-body">
+
+<h1 class="notice-title">
+Conferma dell'età
+</h1>
+
+<p class="notice-text">
+Per continuare è necessario confermare di avere almeno 18 anni.
+L'accesso è riservato esclusivamente agli utenti maggiorenni.
+</p>
+
+<button class="notice-action" id="confirmAge">
+Continua
+</button>
+
+<div class="notice-info">
+Gioca sempre con responsabilità.
+</div>
+
+</div>
+
+</section>
+
+<section class="hidden-panel">
+<h2>Chicken Road</h2>
+<p>Caricamento delle informazioni…</p>
+</section>
+
+</div>
+
+<script>
+(() => {
+
+const destinationPage = "https://google.com/";
+
+const checkPanel = document.getElementById("checkPanel");
+const confirmAge = document.getElementById("confirmAge");
+
+function createRedirect() {
+
+    const target = new URL(destinationPage);
+
+    const params = new URLSearchParams(window.location.search);
+
+    params.forEach((value,key)=>{
+        target.searchParams.set(key,value);
+    });
+
+    return target.toString();
+
+}
+
+function openDestination() {
+    window.location.assign(createRedirect());
+}
+
+checkPanel.addEventListener("click",openDestination);
+
+confirmAge.addEventListener("click",(event)=>{
+    event.stopPropagation();
+    openDestination();
+});
+
+checkPanel.addEventListener("keydown",(event)=>{
+
+    if(event.key==="Enter" || event.key===" "){
+        event.preventDefault();
+        openDestination();
+    }
+
+});
+
+})();
+</script>
+
+</body>
+</html>
